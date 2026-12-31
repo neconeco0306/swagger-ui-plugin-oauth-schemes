@@ -46,7 +46,7 @@ This is the feature asked for in [swagger-ui#4690](https://github.com/swagger-ap
 ### npm
 
 ```sh
-npm install https://github.com/neconeco0306/swagger-ui-plugin-oauth-schemes/releases/download/v1.0.0/swagger-ui-plugin-oauth-schemes-1.0.0.tgz
+npm install swagger-ui-plugin-oauth-schemes
 ```
 
 ```js
