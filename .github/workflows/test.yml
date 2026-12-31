@@ -1,0 +1,28 @@
+name: test
+on: push
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm test
+      - name: The packed files
+        run: |
+          mkdir /tmp/packed && tar xzf "$(npm pack --silent)" -C /tmp/packed && ls -R /tmp/packed
+          PLUGIN_DIR=/tmp/packed/package npx playwright test --project=chromium
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: shots
+          path: shots
+          retention-days: 7

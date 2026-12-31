@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>swagger-ui-plugin-oauth-schemes demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0/swagger-ui.css">
+  <style>
+    body { margin: 0; }
+    nav { font: 16px/1.5 sans-serif; padding: 16px 20px; max-width: 1420px; margin: auto; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong id="now"></strong> <a id="other"></a>
+  </nav>
+  <div id="ui"></div>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0/swagger-ui-bundle.js"></script>
+  <script src="../index.js"></script>
+  <script>
+    var off = location.search === '?off';
+    document.getElementById('now').textContent = off ? 'Without the plugin.' : 'With the plugin.';
+    document.getElementById('other').textContent = off ? 'Turn it on' : 'Turn it off';
+    document.getElementById('other').href = off ? './' : '?off';
+
+    function scheme(name) {
+      return {
+        type: 'oauth2',
+        flows: {
+          authorizationCode: {
+            authorizationUrl: new URL('provider.html?provider=' + name, location.href).href,
+            tokenUrl: new URL('token', location.href).href,
+            scopes: { read: 'Read books', write: 'Change books' },
+          },
+        },
+      };
+    }
+    var ui = SwaggerUIBundle({
+      dom_id: '#ui',
+      plugins: off ? [] : [SwaggerUIOAuthSchemes],
+      spec: {
+        openapi: '3.0.3',
+        info: { title: 'Books', version: '1.0.0', description: 'Press "Authorize" and compare the client_id of the two providers. The login pages are fake. They only show what they received.' },
+        paths: { '/books': { get: { summary: 'Find books', security: [{ library: [] }, { shop: [] }], responses: { 200: { description: 'A list of books' } } } } },
+        components: { securitySchemes: { library: scheme('library'), shop: scheme('shop') } },
+      },
+    });
+    ui.initOAuth({
+      clientId: 'one-id-for-all',
+      usePkceWithAuthorizationCodeGrant: true,
+      schemes: {
+        library: { clientId: 'docs-at-library', scopes: ['read'] },
+        shop: { clientId: 'docs-at-shop', scopes: ['read', 'write'], additionalQueryStringParams: { audience: 'books' } },
+      },
+    });
+  </script>
+</body>
+</html>

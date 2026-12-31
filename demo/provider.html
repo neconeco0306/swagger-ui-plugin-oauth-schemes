@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fake login page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font: 16px/1.5 sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #3b4151; }
+    dt { font-weight: 600; } dd { margin: 0 0 12px; font-family: monospace; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>Fake login page</h1>
+  <p>Swagger UI opened this page with these values. You can close it.</p>
+  <dl id="list"></dl>
+  <script>
+    new URLSearchParams(location.search).forEach(function (value, name) {
+      var dt = document.createElement('dt');
+      var dd = document.createElement('dd');
+      dt.textContent = name;
+      dd.textContent = value;
+      document.getElementById('list').append(dt, dd);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "swagger-ui-plugin-oauth-schemes",
+  "version": "1.0.0",
+  "description": "Swagger UI plugin for a different client_id, scopes and PKCE settings per security scheme and flow",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts"],
+  "scripts": { "test": "tsc --noEmit --strict --skipLibCheck --target es2020 --module commonjs test/types.ts && playwright test" },
+  "keywords": ["swagger-ui", "swagger-ui-plugin", "swagger", "openapi", "oauth2", "openid-connect", "client-id", "pkce", "initoauth"],
+  "author": "neconeco0306",
+  "repository": { "type": "git", "url": "git+https://github.com/neconeco0306/swagger-ui-plugin-oauth-schemes.git" },
+  "homepage": "https://github.com/neconeco0306/swagger-ui-plugin-oauth-schemes",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "typescript": "^5.0.0",
+    "esbuild": "^0.25.0",
+    "express": "^5.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "swagger-ui-dist4": "npm:swagger-ui-dist@4.19.1",
+    "swagger-ui-dist5": "npm:swagger-ui-dist@5.36.0",
+    "swagger-ui-dist50": "npm:swagger-ui-dist@5.0.0",
+    "swagger-ui-express": "5.0.1",
+    "swagger-ui-react": "5.36.0"
+  }
+}
